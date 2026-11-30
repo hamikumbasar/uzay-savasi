@@ -8,7 +8,7 @@ Hikâye modu, endless mod ve XP sistemiyle 2D uzay savaşı. Tarayıcıda oynan�
 
 ## Özellikler
 
-- Beş bölümlük hikâye modu ve sonsuz Endless modu
+- Beş bölümlük hikâye modu ve sonsuz Endless modu; **Bölüm Seç** ekranından her bölüm doğrudan oynanabilir
 - Oyuncu seviyesi ve XP: seviye atladıkça çift mermi, üçlü mermi, lazer ve takip füzesi açılır
 - Normal, hızlı, zırhlı, zikzak ve ateşçi düşmanlar; her bölüm sonunda boss
 - Dört farklı gemi, coin ile kalıcı geliştirmeler, üç zorluk seviyesi

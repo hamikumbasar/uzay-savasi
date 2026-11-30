@@ -101,13 +101,8 @@
     }
 
     function seciliHikayeBolumunuBaslat() {
-        const bolumNo = hikayeSecimIndex + 1;
-        if (bolumNo > kayit.getAcikHikayeBolumu()) {
-            ses.hasar();
-            dinleyici.bildirim('Bu bölüm henüz kilitli');
-            return;
-        }
-        oyunBaslat(OYUN_MODU.HIKAYE, bolumNo);
+        // Bölüm seçiminde bütün bölümler açık: istenen bölüm doğrudan denenebilir.
+        oyunBaslat(OYUN_MODU.HIKAYE, hikayeSecimIndex + 1);
     }
 
     function gemiDegistir(yon) {
@@ -374,18 +369,18 @@
         const acikBolum = kayit.getAcikHikayeBolumu();
         HIKAYE_BOLUMLERI.forEach((hb, i) => {
             const alan = bolumSecimAlani(i);
-            const acik = hb.numara <= acikBolum;
+            const gecildi = hb.numara < acikBolum || kayit.hikayeTamamlandiMi();
             const secili = i === hikayeSecimIndex || i === fareBolum;
-            g.fillStyle = !acik ? rgb([35, 35, 48], 205) : secili ? rgb([40, 105, 155], 220) : rgb([10, 25, 55], 205);
+            g.fillStyle = secili ? rgb([40, 105, 155], 220) : rgb([10, 25, 55], 205);
             Cizim.yuvarlakDolu(g, alan.x, alan.y, alan.w, alan.h, 18);
-            const kenar = !acik ? RENK.GRAY : secili ? RENK.YELLOW : RENK.CYAN;
+            const kenar = secili ? RENK.YELLOW : gecildi ? RENK.CYAN : RENK.LIGHT_GRAY;
             g.strokeStyle = rgb(kenar);
             g.lineWidth = secili ? 3 : 1.5;
             Cizim.yuvarlakCizgi(g, alan.x, alan.y, alan.w, alan.h, 18);
             g.fillStyle = rgb(kenar);
             Cizim.sigdirYazi(g, `Bölüm ${hb.numara} - ${hb.ad}`, alan.x + 20, alan.y + 31, alan.w - 40, 21);
-            g.fillStyle = rgb(acik ? RENK.WHITE : RENK.GRAY);
-            Cizim.sigdirYazi(g, acik ? hb.aciklama : 'KİLİTLİ - Önceki bölümü tamamla',
+            g.fillStyle = rgb(RENK.WHITE);
+            Cizim.sigdirYazi(g, (gecildi ? '✓ ' : '') + hb.aciklama,
                 alan.x + 20, alan.y + 58, alan.w - 40, 15, 'normal');
         });
         g.lineWidth = 1;
