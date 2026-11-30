@@ -8,7 +8,7 @@ A 2D space shooter with a story mode, an endless mode and an XP system. It runs 
 
 ## Features
 
-- Five-chapter story mode and an infinite Endless mode
+- Five-chapter story mode and an infinite Endless mode; every chapter can be played directly from the **Bölüm Seç** (chapter select) screen
 - Player levels and XP: levelling up unlocks double shot, triple shot, laser and homing missiles
 - Normal, fast, armored, zigzag and shooter enemies, with a boss at the end of each chapter
 - Four ships, permanent upgrades bought with coins, three difficulty levels
