@@ -1,6 +1,6 @@
 # Uzay Savaşı 2D
 
-**▶ Oyna:** https://hamikumbasae.github.io/uzay-savasi/
+**▶ Oyna:** https://hamikumbasar.github.io/uzay-savasi/
 
 Hikâye modu, endless mod ve XP sistemiyle 2D uzay savaşı. Tarayıcıda oynanır; bilgisayarda da telefonda da çalışır, kurulum gerekmez.
 
